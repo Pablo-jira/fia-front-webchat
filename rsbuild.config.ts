@@ -3,6 +3,9 @@ import { pluginReact } from "@rsbuild/plugin-react";
 import { pluginModuleFederation } from "@module-federation/rsbuild-plugin";
 
 export default defineConfig({
+	html:{
+		title: "Microfront Chat",
+	},
 	plugins: [
 		pluginReact(),
 		pluginModuleFederation({
