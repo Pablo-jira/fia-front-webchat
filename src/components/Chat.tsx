@@ -98,11 +98,20 @@ const Chat: React.FC<ChatProps> = ({
 							animate={{ opacity: 1 }}
 							exit={{ opacity: 0 }}
 							transition={{ duration: 0.3 }}>
-							<div className="w-1/2 px-4 text-xl py-6 rounded-[20px] bg-white text-[#4D4C4C] animate-pulse">
-								<p>Escribiendo...</p>
+							<div className="w-1/2 px-4 py-6 rounded-[20px] bg-white flex space-x-2">
+								<span
+									className="inline-block w-2 h-2 bg-gray-400 rounded-full animate-bounce"
+									style={{ animationDelay: "0s" }}></span>
+								<span
+									className="inline-block w-2 h-2 bg-gray-400 rounded-full animate-bounce"
+									style={{ animationDelay: "0.2s" }}></span>
+								<span
+									className="inline-block w-2 h-2 bg-gray-400 rounded-full animate-bounce"
+									style={{ animationDelay: "0.4s" }}></span>
 							</div>
 						</motion.div>
 					)}
+
 					<div ref={messagesEndRef} />
 				</div>
 			</motion.div>
