@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from "react";
 import InputBox from "./InputBox";
 import Modal from "./Modal";
 import Message from "./Message";
+import { motion, AnimatePresence } from "framer-motion";
 
 import "../App.css";
 
@@ -65,51 +66,81 @@ const Chat: React.FC<ChatProps> = ({
 	return (
 		<div className="flex flex-col h-screen">
 			{/* Área de mensajes */}
-			<div
+			<motion.div
 				className={`flex-1 p-4 overflow-y-auto ${
 					!hasConversationStarted ? "hidden" : ""
-				}`}>
+				}`}
+				initial={{ opacity: 0 }}
+				animate={{ opacity: 1 }}
+				exit={{ opacity: 0 }}
+				transition={{ duration: 0.5, ease: "easeOut" }}>
 				<div className="w-8/12 mx-auto">
-					{messages.map((msg) => (
-						<Message
-							key={msg.id}
-							text={msg.text}
-							sender={msg.sender}
-							file={msg.file}
-						/>
-					))}
+					<AnimatePresence>
+						{messages.map((msg) => (
+							<motion.div
+								key={msg.id}
+								initial={{ opacity: 0, y: 20 }}
+								animate={{ opacity: 1, y: 0 }}
+								exit={{ opacity: 0, y: 20 }}
+								transition={{ duration: 0.3 }}>
+								<Message
+									text={msg.text}
+									sender={msg.sender}
+									file={msg.file}
+								/>
+							</motion.div>
+						))}
+					</AnimatePresence>
 					{isBotTyping && (
-						<div className="mb-4 flex justify-start">
+						<motion.div
+							className="mb-4 flex justify-start"
+							initial={{ opacity: 0 }}
+							animate={{ opacity: 1 }}
+							exit={{ opacity: 0 }}
+							transition={{ duration: 0.3 }}>
 							<div className="w-1/2 px-4 text-xl py-6 rounded-[20px] bg-white text-[#4D4C4C] animate-pulse">
 								<p>Escribiendo...</p>
 							</div>
-						</div>
+						</motion.div>
 					)}
 					<div ref={messagesEndRef} />
 				</div>
-			</div>
+			</motion.div>
 
 			{/* InputBox */}
-			<div
+			<motion.div
 				className={`${
 					hasConversationStarted
 						? "p-4 bg-white"
 						: "flex items-center justify-center h-screen"
-				}`}>
+				}`}
+				initial={{ opacity: 0 }}
+				animate={{ opacity: 1 }}
+				transition={{ duration: 0.5, ease: "easeOut" }}>
 				<InputBox
 					onSend={handleSendMessage}
 					onFileUpload={handleFileUpload}
 					openModal={() => setIsModalOpen(true)}
 					hasConversationStarted={hasConversationStarted}
 				/>
-			</div>
+			</motion.div>
 
 			{/* Modal para subir archivos */}
-			<Modal
-				isOpen={isModalOpen}
-				onClose={() => setIsModalOpen(false)}
-				onFileUpload={handleFileUpload}
-			/>
+			<AnimatePresence>
+				{isModalOpen && (
+					<motion.div
+						initial={{ opacity: 0, scale: 0.9 }}
+						animate={{ opacity: 1, scale: 1 }}
+						exit={{ opacity: 0, scale: 0.9 }}
+						transition={{ duration: 0.3 }}>
+						<Modal
+							isOpen={isModalOpen}
+							onClose={() => setIsModalOpen(false)}
+							onFileUpload={handleFileUpload}
+						/>
+					</motion.div>
+				)}
+			</AnimatePresence>
 		</div>
 	);
 };

@@ -14,7 +14,10 @@ export default defineConfig({
 				"./button": "./src/Button.tsx",
 				"./chat": "./src/components/Chat.tsx",
 			},
-			shared: ["react", "react-dom"],
+			shared: {
+				"react": { singleton: true, eager: true, requiredVersion: "^18.0.0" },
+				"react-dom": { singleton: true, eager: true, requiredVersion: "^18.0.0" }
+			  },
 		}),
 	],
 	tools: {
