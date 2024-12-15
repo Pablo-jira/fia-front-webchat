@@ -15,25 +15,26 @@ const Message: React.FC<MessageProps> = ({ text, sender, file }) => {
 				sender === "user" ? "justify-end" : "justify-start"
 			}`}>
 			<div
-				className={`w-full px-4 py-6 rounded-[20px] ${
+				className={`w-auto max-w-xs sm:max-w-md lg:max-w-lg px-4 py-3 rounded-2xl shadow-md transition-all duration-300 ${
 					sender === "user"
-						? "bg-[#E5E4E4] text-[#4D4C4C]"
-						: "bg-white text-[#4D4C4C]"
+						? "bg-blue-500 text-white rounded-tr-none"
+						: "bg-gray-100 text-gray-800 rounded-tl-none"
 				}`}>
 				{/* Renderizar cada línea como un párrafo separado */}
 				{lines.map((line, index) => (
 					<p
 						key={index}
-						className="break-words text-lg">
+						className="break-words text-lg leading-relaxed">
 						{line}
 					</p>
 				))}
+
 				{/* Mostrar enlace de descarga si existe un archivo */}
 				{file && (
 					<a
 						href={URL.createObjectURL(file)}
 						download={file.name}
-						className="text-sm underline mt-2 block">
+						className="text-sm underline mt-3 block text-blue-300 hover:text-blue-400 transition-colors">
 						Descargar archivo
 					</a>
 				)}

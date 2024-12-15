@@ -136,20 +136,21 @@ const Chat: React.FC<ChatProps> = ({
 
 			{/* Modal para subir archivos */}
 			<AnimatePresence>
-				{isModalOpen && (
-					<motion.div
-						initial={{ opacity: 0, scale: 0.9 }}
-						animate={{ opacity: 1, scale: 1 }}
-						exit={{ opacity: 0, scale: 0.9 }}
-						transition={{ duration: 0.3 }}>
-						<Modal
-							isOpen={isModalOpen}
-							onClose={() => setIsModalOpen(false)}
-							onFileUpload={handleFileUpload}
-						/>
-					</motion.div>
-				)}
-			</AnimatePresence>
+			{isModalOpen && (
+				<motion.div
+					className="fixed inset-0 flex items-center justify-center"
+					initial={{ opacity: 0, scale: 0.9 }}
+					animate={{ opacity: 1, scale: 1 }}
+					exit={{ opacity: 0, scale: 0.9 }}
+					transition={{ duration: 0.3 }}>
+					<Modal
+						isOpen={isModalOpen}
+						onClose={() => setIsModalOpen(false)}
+						onFileUpload={handleFileUpload}
+					/>
+				</motion.div>
+			)}
+		</AnimatePresence>
 		</div>
 	);
 };

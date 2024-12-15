@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { AiOutlineSend, AiOutlineUpload } from "react-icons/ai";
 
 interface InputBoxProps {
 	placeholder?: string;
@@ -34,80 +35,60 @@ const InputBox: React.FC<InputBoxProps> = ({
 		<div className="w-8/12 mx-auto">
 			{/* Input Box */}
 			<div
-				className={`rounded-[15px] ${
+				className={`rounded-2xl ${
 					hasConversationStarted
-						? "bg-[#F5F7F7] shadow-md"
-						: "border-[#3853B9] shadow-lg border-[10px]"
-				} py-4 px-4`}>
+						? "bg-gray-50 shadow-md"
+						: "border-4 border-[#3853B9] shadow-lg"
+				} py-4 px-5 transition-all duration-300`}>
 				<textarea
 					placeholder={placeholder}
-					className={`w-full h-24 resize-none outline-none text-lg ${
+					className={`w-full h-24 resize-none rounded-lg outline-none text-lg px-4 py-2 transition-all ${
 						hasConversationStarted
-							? "text-[#A6A6A6] bg-[#F5F7F7]"
-							: "bg-transparent"
+							? "bg-gray-50 text-gray-700"
+							: "bg-transparent text-gray-600"
 					}`}
 					value={message}
 					onChange={(e) => setMessage(e.target.value)}
 					onKeyDown={handleKeyDown}
 				/>
-				<div className="flex itaems-center justify-between w-full mt-4">
+				<div className="flex items-center justify-between mt-4">
 					{/* Upload Button */}
 					<button
 						onClick={openModal}
-						className={`flex items-center justify-center w-10 h-10 rounded-full cursor-pointer ${
+						className={`flex items-center justify-center w-12 h-12 rounded-full transition-all duration-300 ${
 							hasConversationStarted
-								? "border-[4px] border-black"
-								: "border-[4px] border-[#3853B9]"
+								? "border-2 border-gray-700 hover:scale-110"
+								: "border-2 border-[#3853B9] hover:scale-110"
 						}`}>
-						<svg
-							width="16"
-							height="16"
-							viewBox="0 0 16 16"
-							fill="none"
-							xmlns="http://www.w3.org/2000/svg">
-							<path
-								d="M10 1H6V6L1 6V10H6V15H10V10H15V6L10 6V1Z"
-								fill={hasConversationStarted ? "#000000" : "#3853B9"}
-							/>
-						</svg>
+						<AiOutlineUpload
+							className={`text-lg ${
+								hasConversationStarted ? "text-gray-800" : "text-[#3853B9]"
+							}`}
+						/>
 					</button>
 					{/* Submit Button */}
 					<button
 						type="button"
 						onClick={handleSubmit}
-						className={`flex items-center justify-center w-10 h-10 rounded-full text-white ${
-							hasConversationStarted ? "bg-gray-800" : "bg-[#3853B9]"
-						}`}>
-						<svg
-							viewBox="0 0 24 24"
-							fill="none"
-							xmlns="http://www.w3.org/2000/svg"
-							stroke="currentColor"
-							className="w-5 h-5">
-							<path
-								fillRule="evenodd"
-								clipRule="evenodd"
-								d="M12 3C12.2652 3 12.5196 3.10536 12.7071 3.29289L19.7071 10.2929C20.0976 10.6834 20.0976 11.3166 19.7071 11.7071C19.3166 12.0976 18.6834 12.0976 18.2929 11.7071L13 6.41421V20C13 20.5523 12.5523 21 12 21C11.4477 21 11 20.5523 11 20V6.41421L5.70711 11.7071C5.31658 12.0976 4.68342 12.0976 4.29289 11.7071C3.90237 11.3166 3.90237 10.6834 4.29289 10.2929L11.2929 3.29289C11.4804 3.10536 11.7348 3 12 3Z"
-								fill="currentColor"
-							/>
-						</svg>
+						className="flex items-center justify-center w-12 h-12 bg-blue-600 text-white rounded-full hover:bg-blue-700 hover:scale-105 transition-all duration-300">
+						<AiOutlineSend className="text-xl" />
 					</button>
 				</div>
 			</div>
 
 			{/* Buttons Section */}
 			{!hasConversationStarted && (
-				<div className="mt-4 grid grid-cols-2 gap-4">
-					<button className="py-2 px-4 border-2 border-[#A6A6A6] rounded-lg shadow text-sm text-[#4D4C4C] hover:bg-gray-100 duration-300">
+				<div className="mt-6 grid grid-cols-2 gap-4">
+					<button className="py-3 px-4 border border-gray-300 rounded-lg shadow-sm text-sm text-gray-600 hover:bg-gray-100 transition-all duration-300">
 						Estrategias fiscales en base a estos documentos
 					</button>
-					<button className="py-2 px-4 border-2 border-[#A6A6A6] rounded-lg shadow text-sm text-[#4D4C4C] hover:bg-gray-100 duration-300">
+					<button className="py-3 px-4 border border-gray-300 rounded-lg shadow-sm text-sm text-gray-600 hover:bg-gray-100 transition-all duration-300">
 						Plazos y posibilidades
 					</button>
-					<button className="py-2 px-4 border-2 border-[#A6A6A6] rounded-lg shadow text-sm text-[#4D4C4C] hover:bg-gray-100 duration-300">
+					<button className="py-3 px-4 border border-gray-300 rounded-lg shadow-sm text-sm text-gray-600 hover:bg-gray-100 transition-all duration-300">
 						Gestión del IVA en base a la actividad
 					</button>
-					<button className="py-2 px-4 border-2 border-[#A6A6A6] rounded-lg shadow text-sm text-[#4D4C4C] hover:bg-gray-100 duration-300">
+					<button className="py-3 px-4 border border-gray-300 rounded-lg shadow-sm text-sm text-gray-600 hover:bg-gray-100 transition-all duration-300">
 						¿En qué puedo ayudarte?
 					</button>
 				</div>
