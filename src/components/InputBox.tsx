@@ -10,7 +10,7 @@ interface InputBoxProps {
 }
 
 const InputBox: React.FC<InputBoxProps> = ({
-	placeholder = "Escribe tu mensaje...",
+	placeholder = "Escribe tu consulta...",
 	onSend,
 	openModal,
 	hasConversationStarted,
