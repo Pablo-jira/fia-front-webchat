@@ -17,8 +17,8 @@ const Message: React.FC<MessageProps> = ({ text, sender, file }) => {
 			<div
 				className={`w-auto max-w-xs sm:max-w-md lg:max-w-lg px-4 py-3 rounded-2xl shadow-md transition-all duration-300 ${
 					sender === "user"
-						? "bg-blue-500 text-white rounded-tr-none"
-						: "bg-gray-100 text-gray-800 rounded-tl-none"
+						? "bg-primary text-white rounded-tr-none"
+						: "bg-primaryBg text-gray-800 rounded-tl-none"
 				}`}>
 				{/* Renderizar cada línea como un párrafo separado */}
 				{lines.map((line, index) => (

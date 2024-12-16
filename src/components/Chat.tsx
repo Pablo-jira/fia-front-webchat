@@ -98,7 +98,7 @@ const Chat: React.FC<ChatProps> = ({
 							animate={{ opacity: 1 }}
 							exit={{ opacity: 0 }}
 							transition={{ duration: 0.3 }}>
-							<div className="w-1/2 px-4 py-6 rounded-[20px] bg-white flex space-x-2">
+							<div className="w-1/2 px-4 py-6 rounded-[20px] bg-secondaryBg flex space-x-2">
 								<span
 									className="inline-block w-2 h-2 bg-gray-400 rounded-full animate-bounce"
 									style={{ animationDelay: "0s" }}></span>

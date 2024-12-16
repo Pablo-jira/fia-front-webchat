@@ -37,14 +37,14 @@ const InputBox: React.FC<InputBoxProps> = ({
 			<div
 				className={`rounded-2xl ${
 					hasConversationStarted
-						? "bg-gray-50 shadow-md"
-						: "border-4 border-[#3853B9] shadow-lg"
+						? "bg-primaryBg shadow-md"
+						: "border-4 border-primary shadow-lg"
 				} py-4 px-5 transition-all duration-300`}>
 				<textarea
 					placeholder={placeholder}
 					className={`w-full h-24 resize-none rounded-lg outline-none text-lg px-4 py-2 transition-all ${
 						hasConversationStarted
-							? "bg-gray-50 text-gray-700"
+							? "bg-primaryBg text-gray-700"
 							: "bg-transparent text-gray-600"
 					}`}
 					value={message}
@@ -58,11 +58,11 @@ const InputBox: React.FC<InputBoxProps> = ({
 						className={`flex items-center justify-center w-12 h-12 rounded-full transition-all duration-300 ${
 							hasConversationStarted
 								? "border-2 border-gray-700 hover:scale-110"
-								: "border-2 border-[#3853B9] hover:scale-110"
+								: "border-2 border-primary hover:scale-110"
 						}`}>
 						<AiOutlineUpload
 							className={`text-lg ${
-								hasConversationStarted ? "text-gray-800" : "text-[#3853B9]"
+								hasConversationStarted ? "text-gray-800" : "text-primary"
 							}`}
 						/>
 					</button>
@@ -70,7 +70,7 @@ const InputBox: React.FC<InputBoxProps> = ({
 					<button
 						type="button"
 						onClick={handleSubmit}
-						className="flex items-center justify-center w-12 h-12 bg-blue-600 text-white rounded-full hover:bg-blue-700 hover:scale-105 transition-all duration-300">
+						className="flex items-center justify-center w-12 h-12 bg-primary text-white rounded-full hover:bg-blue-800 hover:scale-105 transition-all duration-300">
 						<AiOutlineSend className="text-xl" />
 					</button>
 				</div>
