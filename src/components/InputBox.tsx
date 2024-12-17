@@ -79,16 +79,26 @@ const InputBox: React.FC<InputBoxProps> = ({
 			{/* Buttons Section */}
 			{!hasConversationStarted && (
 				<div className="mt-6 grid grid-cols-2 gap-4">
-					<button className="py-3 px-4 border border-gray-300 rounded-lg shadow-sm text-sm text-gray-600 hover:bg-gray-100 transition-all duration-300">
+					<button
+						onClick={() =>
+							onSend("Estrategias fiscales en base a estos documentos")
+						}
+						className="py-3 px-4 border border-gray-300 rounded-lg shadow-sm text-sm text-gray-600 hover:bg-gray-100 transition-all duration-300">
 						Estrategias fiscales en base a estos documentos
 					</button>
-					<button className="py-3 px-4 border border-gray-300 rounded-lg shadow-sm text-sm text-gray-600 hover:bg-gray-100 transition-all duration-300">
+					<button
+						onClick={() => onSend("Plazos y posibilidades")}
+						className="py-3 px-4 border border-gray-300 rounded-lg shadow-sm text-sm text-gray-600 hover:bg-gray-100 transition-all duration-300">
 						Plazos y posibilidades
 					</button>
-					<button className="py-3 px-4 border border-gray-300 rounded-lg shadow-sm text-sm text-gray-600 hover:bg-gray-100 transition-all duration-300">
+					<button
+						onClick={() => onSend("Gestión del IVA en base a la actividad")}
+						className="py-3 px-4 border border-gray-300 rounded-lg shadow-sm text-sm text-gray-600 hover:bg-gray-100 transition-all duration-300">
 						Gestión del IVA en base a la actividad
 					</button>
-					<button className="py-3 px-4 border border-gray-300 rounded-lg shadow-sm text-sm text-gray-600 hover:bg-gray-100 transition-all duration-300">
+					<button
+						onClick={() => onSend("¿En qué puedo ayudarte?")}
+						className="py-3 px-4 border border-gray-300 rounded-lg shadow-sm text-sm text-gray-600 hover:bg-gray-100 transition-all duration-300">
 						¿En qué puedo ayudarte?
 					</button>
 				</div>
