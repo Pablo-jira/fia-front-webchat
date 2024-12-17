@@ -24,7 +24,7 @@ const Message: React.FC<MessageProps> = ({ text, sender, file }) => {
 				{lines.map((line, index) => (
 					<p
 						key={index}
-						className="break-words text-lg leading-relaxed">
+						className="break-words text-base leading-relaxed">
 						{line}
 					</p>
 				))}
