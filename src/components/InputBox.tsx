@@ -33,7 +33,6 @@ const InputBox: React.FC<InputBoxProps> = ({
 
 	return (
 		<div className="w-8/12 mx-auto">
-			{/* Input Box */}
 			<div
 				className={`rounded-2xl ${
 					hasConversationStarted
@@ -52,7 +51,6 @@ const InputBox: React.FC<InputBoxProps> = ({
 					onKeyDown={handleKeyDown}
 				/>
 				<div className="flex items-center justify-between mt-4">
-					{/* Upload Button */}
 					<button
 						onClick={openModal}
 						className={`flex items-center justify-center w-12 h-12 rounded-full transition-all duration-300 ${
@@ -66,7 +64,6 @@ const InputBox: React.FC<InputBoxProps> = ({
 							}`}
 						/>
 					</button>
-					{/* Submit Button */}
 					<button
 						type="button"
 						onClick={handleSubmit}
@@ -76,7 +73,6 @@ const InputBox: React.FC<InputBoxProps> = ({
 				</div>
 			</div>
 
-			{/* Buttons Section */}
 			{!hasConversationStarted && (
 				<div className="mt-6 grid grid-cols-2 gap-4">
 					<button

@@ -65,7 +65,6 @@ const Chat: React.FC<ChatProps> = ({
 
 	return (
 		<div className="flex flex-col h-screen">
-			{/* Área de mensajes */}
 			<motion.div
 				className={`flex-1 p-4 overflow-y-auto ${
 					!hasConversationStarted ? "hidden" : ""
@@ -116,7 +115,6 @@ const Chat: React.FC<ChatProps> = ({
 				</div>
 			</motion.div>
 
-			{/* InputBox */}
 			<motion.div
 				className={`${
 					hasConversationStarted
@@ -134,7 +132,6 @@ const Chat: React.FC<ChatProps> = ({
 				/>
 			</motion.div>
 
-			{/* Modal para subir archivos */}
 			<AnimatePresence>
 			{isModalOpen && (
 				<motion.div

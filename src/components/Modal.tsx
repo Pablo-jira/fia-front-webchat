@@ -47,7 +47,6 @@ const Modal: React.FC<ModalProps> = ({ isOpen, onClose, onFileUpload }) => {
 			<div
 				className="bg-white rounded-xl shadow-xl w-11/12 max-w-lg p-8 relative"
 				onClick={(e) => e.stopPropagation()}>
-				{/* Título del modal */}
 				<h2 className="text-lg font-semibold text-center text-gray-800 mb-6">
 					Subir Documento
 				</h2>
@@ -55,7 +54,6 @@ const Modal: React.FC<ModalProps> = ({ isOpen, onClose, onFileUpload }) => {
 					Arrastra un documento o selecciona un archivo desde tu ordenador.
 				</p>
 
-				{/* Zona de arrastrar archivo */}
 				<div
 					onDragOver={handleDragOver}
 					onDragLeave={handleDragLeave}
@@ -73,7 +71,6 @@ const Modal: React.FC<ModalProps> = ({ isOpen, onClose, onFileUpload }) => {
 					</span>
 				</div>
 
-				{/* Botón de selección */}
 				<input
 					type="file"
 					id="fileInput"
@@ -86,7 +83,6 @@ const Modal: React.FC<ModalProps> = ({ isOpen, onClose, onFileUpload }) => {
 					Seleccionar archivo
 				</label>
 
-				{/* Botón para cerrar */}
 				<button
 					onClick={onClose}
 					className="absolute top-4 right-4 text-gray-400 hover:text-gray-600 focus:outline-none transition-all duration-300">

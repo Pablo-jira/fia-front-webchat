@@ -20,7 +20,6 @@ const Message: React.FC<MessageProps> = ({ text, sender, file }) => {
 						? "bg-primary text-white rounded-tr-none"
 						: "bg-primaryBg text-gray-800 rounded-tl-none"
 				}`}>
-				{/* Renderizar cada línea como un párrafo separado */}
 				{lines.map((line, index) => (
 					<p
 						key={index}
@@ -29,7 +28,6 @@ const Message: React.FC<MessageProps> = ({ text, sender, file }) => {
 					</p>
 				))}
 
-				{/* Mostrar enlace de descarga si existe un archivo */}
 				{file && (
 					<a
 						href={URL.createObjectURL(file)}
