@@ -1,3 +1,4 @@
+// Chat.tsx
 import React, { useState, useEffect, useRef } from "react";
 import InputBox from "./InputBox";
 import Modal from "./Modal";
@@ -6,23 +7,37 @@ import { motion, AnimatePresence } from "framer-motion";
 
 import "../App.css";
 
-interface MessageType {
+export interface MessageType {
 	id: number;
 	text: string;
 	sender: "user" | "bot";
 	file?: File;
+	createdAt?: string;
+	messageId?: string;
 }
 
 interface ChatProps {
-	sendMessage: (text: string, file?: File) => void;
+	/** Mensajes que queremos mostrar inicialmente cuando se abre un chat */
+	initialMessages?: MessageType[];
+	/** Mensaje que envía el bot asíncronamente */
 	botMessage?: MessageType | null;
+	/** Indica si el bot está "escribiendo..." */
 	isBotTyping: boolean;
+	/** Título del chat, para mostrar en la parte superior */
+	chatTitle?: string;
+	/** Callback para volver a la lista de chats */
+	onBack?: () => void;
+	/** Función para enviar un nuevo mensaje al bot (o a la API) */
+	sendMessage: (text: string, file?: File) => void;
 }
 
 const Chat: React.FC<ChatProps> = ({
-	sendMessage,
+	initialMessages = [],
 	botMessage,
 	isBotTyping,
+	chatTitle,
+	onBack,
+	sendMessage,
 }) => {
 	const [messages, setMessages] = useState<MessageType[]>([]);
 	const [isModalOpen, setIsModalOpen] = useState(false);
@@ -30,20 +45,35 @@ const Chat: React.FC<ChatProps> = ({
 
 	const messagesEndRef = useRef<HTMLDivElement>(null);
 
-	const scrollToBottom = () => {
-		messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
-	};
-
+	/**
+	 * Montamos los mensajes iniciales (si existen)
+	 */
 	useEffect(() => {
-		scrollToBottom();
-	}, [messages]);
+		if (initialMessages.length > 0) {
+			setMessages(initialMessages);
+			setHasConversationStarted(true);
+		}
+	}, [initialMessages]);
 
+	/**
+	 * Cuando llega un `botMessage` nuevo, lo agregamos.
+	 */
 	useEffect(() => {
 		if (botMessage) {
 			setMessages((prevMessages) => [...prevMessages, botMessage]);
 		}
 	}, [botMessage]);
 
+	/**
+	 * Hace scroll al final cada que cambien los mensajes
+	 */
+	useEffect(() => {
+		messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+	}, [messages]);
+
+	/**
+	 * Lógica para enviar mensajes
+	 */
 	const handleSendMessage = (text: string, file?: File) => {
 		if (!hasConversationStarted) {
 			setHasConversationStarted(true);
@@ -55,7 +85,7 @@ const Chat: React.FC<ChatProps> = ({
 			sender: "user",
 			file,
 		};
-		setMessages((prevMessages) => [...prevMessages, newMessage]);
+		setMessages((prev) => [...prev, newMessage]);
 		sendMessage(text, file);
 	};
 
@@ -65,6 +95,19 @@ const Chat: React.FC<ChatProps> = ({
 
 	return (
 		<div className="flex flex-col h-screen">
+			{/* Encabezado: título del chat y botón de Volver */}
+			<div className="bg-white p-4 flex items-center justify-between shadow-md">
+				{chatTitle && <h2 className="text-xl font-semibold">{chatTitle}</h2>}
+				{onBack && (
+					<button
+						onClick={onBack}
+						className="px-4 py-2 border rounded hover:bg-gray-200">
+						Volver
+					</button>
+				)}
+			</div>
+
+			{/* Sección de mensajes */}
 			<motion.div
 				className={`flex-1 p-4 overflow-y-auto ${
 					!hasConversationStarted ? "hidden" : ""
@@ -90,6 +133,7 @@ const Chat: React.FC<ChatProps> = ({
 							</motion.div>
 						))}
 					</AnimatePresence>
+
 					{isBotTyping && (
 						<motion.div
 							className="mb-4 flex justify-start"
@@ -115,6 +159,7 @@ const Chat: React.FC<ChatProps> = ({
 				</div>
 			</motion.div>
 
+			{/* Caja de texto / Input para enviar mensajes */}
 			<motion.div
 				className={`${
 					hasConversationStarted
@@ -132,22 +177,23 @@ const Chat: React.FC<ChatProps> = ({
 				/>
 			</motion.div>
 
+			{/* Modal para adjuntar archivos */}
 			<AnimatePresence>
-			{isModalOpen && (
-				<motion.div
-					className="fixed inset-0 flex items-center justify-center"
-					initial={{ opacity: 0, scale: 0.9 }}
-					animate={{ opacity: 1, scale: 1 }}
-					exit={{ opacity: 0, scale: 0.9 }}
-					transition={{ duration: 0.3 }}>
-					<Modal
-						isOpen={isModalOpen}
-						onClose={() => setIsModalOpen(false)}
-						onFileUpload={handleFileUpload}
-					/>
-				</motion.div>
-			)}
-		</AnimatePresence>
+				{isModalOpen && (
+					<motion.div
+						className="fixed inset-0 flex items-center justify-center"
+						initial={{ opacity: 0, scale: 0.9 }}
+						animate={{ opacity: 1, scale: 1 }}
+						exit={{ opacity: 0, scale: 0.9 }}
+						transition={{ duration: 0.3 }}>
+						<Modal
+							isOpen={isModalOpen}
+							onClose={() => setIsModalOpen(false)}
+							onFileUpload={handleFileUpload}
+						/>
+					</motion.div>
+				)}
+			</AnimatePresence>
 		</div>
 	);
 };
