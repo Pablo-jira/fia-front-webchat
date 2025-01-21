@@ -1,4 +1,3 @@
-// Chat.tsx
 import React, { useState, useEffect, useRef } from "react";
 import InputBox from "./InputBox";
 import Modal from "./Modal";
@@ -17,17 +16,9 @@ export interface MessageType {
 }
 
 interface ChatProps {
-	/** Mensajes que queremos mostrar inicialmente cuando se abre un chat */
 	initialMessages?: MessageType[];
-	/** Mensaje que envía el bot asíncronamente */
 	botMessage?: MessageType | null;
-	/** Indica si el bot está "escribiendo..." */
 	isBotTyping: boolean;
-	/** Título del chat, para mostrar en la parte superior */
-	chatTitle?: string;
-	/** Callback para volver a la lista de chats */
-	onBack?: () => void;
-	/** Función para enviar un nuevo mensaje al bot (o a la API) */
 	sendMessage: (text: string, file?: File) => void;
 }
 
@@ -35,8 +26,6 @@ const Chat: React.FC<ChatProps> = ({
 	initialMessages = [],
 	botMessage,
 	isBotTyping,
-	chatTitle,
-	onBack,
 	sendMessage,
 }) => {
 	const [messages, setMessages] = useState<MessageType[]>([]);
@@ -45,9 +34,6 @@ const Chat: React.FC<ChatProps> = ({
 
 	const messagesEndRef = useRef<HTMLDivElement>(null);
 
-	/**
-	 * Montamos los mensajes iniciales (si existen)
-	 */
 	useEffect(() => {
 		if (initialMessages.length > 0) {
 			setMessages(initialMessages);
@@ -55,25 +41,27 @@ const Chat: React.FC<ChatProps> = ({
 		}
 	}, [initialMessages]);
 
-	/**
-	 * Cuando llega un `botMessage` nuevo, lo agregamos.
-	 */
+	const cleanBotMessage = (message: MessageType): MessageType => {
+		let cleanedText = message.text.replace(/<thinking>.*?<\/thinking>/gs, "").trim();
+		
+		cleanedText = cleanedText.replace(/<\/?answer>/g, "").trim();
+	
+		return { ...message, text: cleanedText };
+	};
+
 	useEffect(() => {
 		if (botMessage) {
-			setMessages((prevMessages) => [...prevMessages, botMessage]);
+			const relevantContent = cleanBotMessage(botMessage);
+			if (relevantContent) {
+				setMessages((prevMessages) => [...prevMessages, relevantContent]);
+			}
 		}
 	}, [botMessage]);
 
-	/**
-	 * Hace scroll al final cada que cambien los mensajes
-	 */
 	useEffect(() => {
 		messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
 	}, [messages]);
 
-	/**
-	 * Lógica para enviar mensajes
-	 */
 	const handleSendMessage = (text: string, file?: File) => {
 		if (!hasConversationStarted) {
 			setHasConversationStarted(true);
@@ -95,19 +83,6 @@ const Chat: React.FC<ChatProps> = ({
 
 	return (
 		<div className="flex flex-col h-screen">
-			{/* Encabezado: título del chat y botón de Volver */}
-			<div className="bg-white p-4 flex items-center justify-between shadow-md">
-				{chatTitle && <h2 className="text-xl font-semibold">{chatTitle}</h2>}
-				{onBack && (
-					<button
-						onClick={onBack}
-						className="px-4 py-2 border rounded hover:bg-gray-200">
-						Volver
-					</button>
-				)}
-			</div>
-
-			{/* Sección de mensajes */}
 			<motion.div
 				className={`flex-1 p-4 overflow-y-auto ${
 					!hasConversationStarted ? "hidden" : ""
@@ -159,7 +134,6 @@ const Chat: React.FC<ChatProps> = ({
 				</div>
 			</motion.div>
 
-			{/* Caja de texto / Input para enviar mensajes */}
 			<motion.div
 				className={`${
 					hasConversationStarted
@@ -177,7 +151,6 @@ const Chat: React.FC<ChatProps> = ({
 				/>
 			</motion.div>
 
-			{/* Modal para adjuntar archivos */}
 			<AnimatePresence>
 				{isModalOpen && (
 					<motion.div
