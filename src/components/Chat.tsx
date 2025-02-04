@@ -3,7 +3,6 @@ import InputBox from "./InputBox";
 import Modal from "./Modal";
 import Message from "./Message";
 import { motion, AnimatePresence } from "framer-motion";
-
 import "../App.css";
 
 export interface MessageType {
@@ -20,6 +19,8 @@ interface ChatProps {
 	botMessage?: MessageType | null;
 	isBotTyping: boolean;
 	sendMessage: (text: string, file?: File) => void;
+	onLoadMoreMessages?: () => void;
+	hasMoreMessages?: boolean;
 }
 
 const Chat: React.FC<ChatProps> = ({
@@ -27,12 +28,17 @@ const Chat: React.FC<ChatProps> = ({
 	botMessage,
 	isBotTyping,
 	sendMessage,
+	onLoadMoreMessages = () => {},
+	hasMoreMessages = false,
 }) => {
 	const [messages, setMessages] = useState<MessageType[]>([]);
 	const [isModalOpen, setIsModalOpen] = useState(false);
 	const [hasConversationStarted, setHasConversationStarted] = useState(false);
 
+	const messagesContainerRef = useRef<HTMLDivElement>(null);
+	const topSentinelRef = useRef<HTMLDivElement>(null);
 	const messagesEndRef = useRef<HTMLDivElement>(null);
+	const prevScrollHeightRef = useRef<number>(0);
 
 	useEffect(() => {
 		if (initialMessages.length > 0) {
@@ -42,10 +48,10 @@ const Chat: React.FC<ChatProps> = ({
 	}, [initialMessages]);
 
 	const cleanBotMessage = (message: MessageType): MessageType => {
-		let cleanedText = message.text.replace(/<thinking>.*?<\/thinking>/gs, "").trim();
-		
+		let cleanedText = message.text
+			.replace(/<thinking>.*?<\/thinking>/gs, "")
+			.trim();
 		cleanedText = cleanedText.replace(/<\/?answer>/g, "").trim();
-	
 		return { ...message, text: cleanedText };
 	};
 
@@ -59,14 +65,22 @@ const Chat: React.FC<ChatProps> = ({
 	}, [botMessage]);
 
 	useEffect(() => {
-		messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+		const container = messagesContainerRef.current;
+		if (!container) return;
+
+		if (prevScrollHeightRef.current) {
+			const newScrollHeight = container.scrollHeight;
+			container.scrollTop = newScrollHeight - prevScrollHeightRef.current;
+			prevScrollHeightRef.current = 0;
+		} else {
+			messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+		}
 	}, [messages]);
 
 	const handleSendMessage = (text: string, file?: File) => {
 		if (!hasConversationStarted) {
 			setHasConversationStarted(true);
 		}
-
 		const newMessage: MessageType = {
 			id: Date.now(),
 			text,
@@ -81,9 +95,38 @@ const Chat: React.FC<ChatProps> = ({
 		handleSendMessage("Archivo enviado", file);
 	};
 
+	useEffect(() => {
+		const container = messagesContainerRef.current;
+		if (!container || !onLoadMoreMessages || !hasMoreMessages) return;
+
+		const observer = new IntersectionObserver(
+			(entries) => {
+				if (entries[0].isIntersecting) {
+					prevScrollHeightRef.current = container.scrollHeight;
+					onLoadMoreMessages();
+				}
+			},
+			{
+				root: container,
+				threshold: 0.1,
+			}
+		);
+
+		if (topSentinelRef.current) {
+			observer.observe(topSentinelRef.current);
+		}
+
+		return () => {
+			if (topSentinelRef.current) {
+				observer.unobserve(topSentinelRef.current);
+			}
+		};
+	}, [hasMoreMessages, onLoadMoreMessages]);
+
 	return (
 		<div className="flex flex-col h-screen">
 			<motion.div
+				ref={messagesContainerRef}
 				className={`flex-1 p-4 overflow-y-auto ${
 					!hasConversationStarted ? "hidden" : ""
 				}`}
@@ -92,6 +135,7 @@ const Chat: React.FC<ChatProps> = ({
 				exit={{ opacity: 0 }}
 				transition={{ duration: 0.5, ease: "easeOut" }}>
 				<div className="w-8/12 mx-auto">
+					<div ref={topSentinelRef} />
 					<AnimatePresence>
 						{messages.map((msg) => (
 							<motion.div
