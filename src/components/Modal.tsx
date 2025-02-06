@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 
 interface ModalProps {
 	isOpen: boolean;
@@ -8,6 +8,18 @@ interface ModalProps {
 
 const Modal: React.FC<ModalProps> = ({ isOpen, onClose, onFileUpload }) => {
 	const [dragging, setDragging] = useState(false);
+	const [show, setShow] = useState(false);
+
+	useEffect(() => {
+		setShow(true);
+	}, []);
+
+	const handleClose = () => {
+		setShow(false);
+		setTimeout(() => {
+			onClose();
+		}, 500);
+	};
 
 	const handleDragOver = (event: React.DragEvent<HTMLDivElement>) => {
 		event.preventDefault();
@@ -26,7 +38,7 @@ const Modal: React.FC<ModalProps> = ({ isOpen, onClose, onFileUpload }) => {
 		if (event.dataTransfer.files && event.dataTransfer.files[0]) {
 			const file = event.dataTransfer.files[0];
 			onFileUpload?.(file);
-			onClose();
+			handleClose();
 		}
 	};
 
@@ -34,7 +46,7 @@ const Modal: React.FC<ModalProps> = ({ isOpen, onClose, onFileUpload }) => {
 		if (event.target.files && event.target.files[0]) {
 			const file = event.target.files[0];
 			onFileUpload?.(file);
-			onClose();
+			handleClose();
 		}
 	};
 
@@ -42,10 +54,19 @@ const Modal: React.FC<ModalProps> = ({ isOpen, onClose, onFileUpload }) => {
 
 	return (
 		<div
-			className="fixed inset-0 flex items-center justify-center bg-black bg-opacity-50 z-50"
-			onClick={onClose}>
+			className={`
+        fixed inset-0 flex items-center justify-center
+        bg-black bg-opacity-70 z-50 transition-opacity duration-500
+        ${show ? "opacity-100" : "opacity-0"}
+      `}
+			onClick={handleClose}>
 			<div
-				className="bg-white rounded-xl shadow-xl w-11/12 max-w-lg p-8 relative"
+				className={`
+          bg-white rounded-xl shadow-xl w-11/12 max-w-lg p-8 relative
+          transform transition-all duration-500 ${
+						show ? "scale-100" : "scale-95"
+					}
+        `}
 				onClick={(e) => e.stopPropagation()}>
 				<h2 className="text-lg font-semibold text-center text-gray-800 mb-6">
 					Subir Documento
@@ -58,11 +79,14 @@ const Modal: React.FC<ModalProps> = ({ isOpen, onClose, onFileUpload }) => {
 					onDragOver={handleDragOver}
 					onDragLeave={handleDragLeave}
 					onDrop={handleDrop}
-					className={`border-2 border-dashed rounded-lg h-32 flex items-center justify-center transition-all duration-300 ${
-						dragging
-							? "bg-blue-50 border-blue-400"
-							: "bg-gray-100 border-gray-300"
-					}`}>
+					className={`
+            border-2 border-dashed rounded-lg h-32 flex items-center justify-center
+            transition-all duration-300 ${
+							dragging
+								? "bg-blue-50 border-blue-400"
+								: "bg-gray-100 border-gray-300"
+						}
+          `}>
 					<span
 						className={`text-sm ${
 							dragging ? "text-blue-500" : "text-gray-500"
@@ -84,7 +108,7 @@ const Modal: React.FC<ModalProps> = ({ isOpen, onClose, onFileUpload }) => {
 				</label>
 
 				<button
-					onClick={onClose}
+					onClick={handleClose}
 					className="absolute top-4 right-4 text-gray-400 hover:text-gray-600 focus:outline-none transition-all duration-300">
 					&times;
 				</button>
