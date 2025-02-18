@@ -1,12 +1,18 @@
-import React, { useState } from "react";
-import { AiOutlineSend, AiOutlineUpload } from "react-icons/ai";
+import React, { useState, useEffect } from "react";
+import {
+	AiOutlineSend,
+	AiOutlineUpload,
+	AiOutlineClose,
+	AiOutlineFile,
+} from "react-icons/ai";
 
 interface InputBoxProps {
 	placeholder?: string;
-	onFileUpload?: (file: File) => void;
-	onSend: (text: string) => void;
+	onSend: (text: string, file?: File) => void;
 	openModal: () => void;
 	hasConversationStarted: boolean;
+	attachedFile?: File | null;
+	onRemoveFile?: () => void;
 }
 
 const InputBox: React.FC<InputBoxProps> = ({
@@ -14,12 +20,14 @@ const InputBox: React.FC<InputBoxProps> = ({
 	onSend,
 	openModal,
 	hasConversationStarted,
+	attachedFile,
+	onRemoveFile,
 }) => {
 	const [message, setMessage] = useState("");
 
 	const handleSubmit = () => {
-		if (message.trim() !== "") {
-			onSend(message.trim());
+		if (message.trim() !== "" || attachedFile) {
+			onSend(message.trim(), attachedFile || undefined);
 			setMessage("");
 		}
 	};
@@ -31,6 +39,24 @@ const InputBox: React.FC<InputBoxProps> = ({
 		}
 	};
 
+	const [previewUrl, setPreviewUrl] = useState<string | null>(null);
+
+	useEffect(() => {
+		if (attachedFile && attachedFile.type.startsWith("image/")) {
+			const url = URL.createObjectURL(attachedFile);
+			setPreviewUrl(url);
+			return () => URL.revokeObjectURL(url);
+		} else {
+			setPreviewUrl(null);
+		}
+	}, [attachedFile]);
+
+	const formatFileSize = (size: number) => {
+		if (size < 1024) return `${size} B`;
+		else if (size < 1024 * 1024) return `${(size / 1024).toFixed(2)} KB`;
+		else return `${(size / (1024 * 1024)).toFixed(2)} MB`;
+	};
+
 	return (
 		<div className="w-8/12 mx-auto">
 			<div
@@ -39,6 +65,36 @@ const InputBox: React.FC<InputBoxProps> = ({
 						? "bg-primaryBg shadow-md"
 						: "border-4 border-primary shadow-lg"
 				} py-4 px-5 transition-all duration-300`}>
+				{attachedFile && (
+					<div className="mb-4 p-4 border border-gray-300 rounded-lg flex items-center bg-white shadow-sm relative">
+						<div className="w-16 h-16 flex-shrink-0 flex items-center justify-center border border-gray-200 rounded-md bg-gray-50">
+							{previewUrl ? (
+								<img
+									src={previewUrl}
+									alt="Previsualización"
+									className="w-full h-full object-cover rounded-md"
+								/>
+							) : (
+								<AiOutlineFile className="text-3xl text-gray-400" />
+							)}
+						</div>
+						<div className="ml-4">
+							<p className="font-medium text-gray-800">{attachedFile.name}</p>
+							<p className="text-sm text-gray-500">
+								{formatFileSize(attachedFile.size)}
+							</p>
+							<p className="text-sm text-gray-500 capitalize">
+								{attachedFile.type.split("/")[1] || "archivo"}
+							</p>
+						</div>
+						<button
+							onClick={onRemoveFile}
+							className="absolute top-2 right-2 text-gray-600 hover:text-gray-800">
+							<AiOutlineClose />
+						</button>
+					</div>
+				)}
+
 				<textarea
 					placeholder={placeholder}
 					className={`w-full h-24 resize-none rounded-lg outline-none text-lg px-4 py-2 transition-all ${
@@ -50,6 +106,7 @@ const InputBox: React.FC<InputBoxProps> = ({
 					onChange={(e) => setMessage(e.target.value)}
 					onKeyDown={handleKeyDown}
 				/>
+
 				<div className="flex items-center justify-between mt-4">
 					<button
 						onClick={openModal}

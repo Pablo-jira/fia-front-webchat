@@ -34,6 +34,7 @@ const Chat: React.FC<ChatProps> = ({
 	const [messages, setMessages] = useState<MessageType[]>([]);
 	const [isModalOpen, setIsModalOpen] = useState(false);
 	const [hasConversationStarted, setHasConversationStarted] = useState(false);
+	const [attachedFile, setAttachedFile] = useState<File | null>(null);
 
 	const messagesContainerRef = useRef<HTMLDivElement>(null);
 	const topSentinelRef = useRef<HTMLDivElement>(null);
@@ -92,7 +93,7 @@ const Chat: React.FC<ChatProps> = ({
 	};
 
 	const handleFileUpload = (file: File) => {
-		handleSendMessage("Archivo enviado", file);
+		setAttachedFile(file);
 	};
 
 	useEffect(() => {
@@ -188,10 +189,14 @@ const Chat: React.FC<ChatProps> = ({
 				animate={{ opacity: 1 }}
 				transition={{ duration: 0.5, ease: "easeOut" }}>
 				<InputBox
-					onSend={handleSendMessage}
-					onFileUpload={handleFileUpload}
+					onSend={(text, file) => {
+						handleSendMessage(text, file);
+						if (file) setAttachedFile(null);
+					}}
 					openModal={() => setIsModalOpen(true)}
 					hasConversationStarted={hasConversationStarted}
+					attachedFile={attachedFile}
+					onRemoveFile={() => setAttachedFile(null)}
 				/>
 			</motion.div>
 
