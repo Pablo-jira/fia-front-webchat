@@ -134,25 +134,36 @@ const InputBox: React.FC<InputBoxProps> = ({
 				<div className="mt-6 grid grid-cols-2 gap-4">
 					<button
 						onClick={() =>
-							onSend("Estrategias fiscales en base a estos documentos")
+							onSend("¿Qué plazo hay para presentar el próximo trimestre?")
 						}
 						className="py-3 px-4 border border-gray-300 rounded-lg shadow-sm text-sm text-gray-600 hover:bg-gray-100 transition-all duration-300">
-						Estrategias fiscales en base a estos documentos
+						¿Qué plazo hay para presentar el próximo trimestre?
 					</button>
 					<button
-						onClick={() => onSend("Plazos y posibilidades")}
+						onClick={() =>
+							onSend("¿Qué gastos puedo deducir en mi actividad económica?")
+						}
 						className="py-3 px-4 border border-gray-300 rounded-lg shadow-sm text-sm text-gray-600 hover:bg-gray-100 transition-all duration-300">
-						Plazos y posibilidades
+						¿Qué gastos puedo deducir en mi actividad económica?
 					</button>
 					<button
-						onClick={() => onSend("Gestión del IVA en base a la actividad")}
+						onClick={() =>
+							onSend(
+								"¿Cuando empieza el plazo para presentar mi declaración de IRPF?"
+							)
+						}
 						className="py-3 px-4 border border-gray-300 rounded-lg shadow-sm text-sm text-gray-600 hover:bg-gray-100 transition-all duration-300">
-						Gestión del IVA en base a la actividad
+						¿Cuando empieza el plazo para presentar mi declaración de IRPF?
 					</button>
 					<button
-						onClick={() => onSend("¿En qué puedo ayudarte?")}
+						onClick={() =>
+							onSend(
+								"¿Cómo tributan los ingresos recibidos de clientes fuera de la Unión Europea?"
+							)
+						}
 						className="py-3 px-4 border border-gray-300 rounded-lg shadow-sm text-sm text-gray-600 hover:bg-gray-100 transition-all duration-300">
-						¿En qué puedo ayudarte?
+						¿Cómo tributan los ingresos recibidos de clientes fuera de la Unión
+						Europea?
 					</button>
 				</div>
 			)}
