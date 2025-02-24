@@ -13,6 +13,8 @@ interface InputBoxProps {
 	hasConversationStarted: boolean;
 	attachedFile?: File | null;
 	onRemoveFile?: () => void;
+	message: string;
+	setMessage: React.Dispatch<React.SetStateAction<string>>;
 }
 
 const InputBox: React.FC<InputBoxProps> = ({
@@ -22,23 +24,9 @@ const InputBox: React.FC<InputBoxProps> = ({
 	hasConversationStarted,
 	attachedFile,
 	onRemoveFile,
+	message,
+	setMessage,
 }) => {
-	const [message, setMessage] = useState("");
-
-	const handleSubmit = () => {
-		if (message.trim() !== "" || attachedFile) {
-			onSend(message.trim(), attachedFile || undefined);
-			setMessage("");
-		}
-	};
-
-	const handleKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
-		if (e.key === "Enter" && !e.shiftKey) {
-			e.preventDefault();
-			handleSubmit();
-		}
-	};
-
 	const [previewUrl, setPreviewUrl] = useState<string | null>(null);
 
 	useEffect(() => {
@@ -55,6 +43,20 @@ const InputBox: React.FC<InputBoxProps> = ({
 		if (size < 1024) return `${size} B`;
 		else if (size < 1024 * 1024) return `${(size / 1024).toFixed(2)} KB`;
 		else return `${(size / (1024 * 1024)).toFixed(2)} MB`;
+	};
+
+	const handleSubmit = () => {
+		if (message.trim() !== "" || attachedFile) {
+			onSend(message.trim(), attachedFile || undefined);
+			setMessage("");
+		}
+	};
+
+	const handleKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
+		if (e.key === "Enter" && !e.shiftKey) {
+			e.preventDefault();
+			handleSubmit();
+		}
 	};
 
 	return (

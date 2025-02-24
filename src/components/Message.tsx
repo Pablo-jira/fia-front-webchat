@@ -10,6 +10,10 @@ interface MessageProps {
 const Message: React.FC<MessageProps> = ({ text, sender, file }) => {
 	const lines = text.split("\n");
 	const [previewUrl, setPreviewUrl] = useState<string | null>(null);
+	const isErrorMessage =
+		sender === "bot" &&
+		text ===
+			"Ups, ha ocurrido un error generando la respuesta. Por favor, intente nuevamente.";
 
 	useEffect(() => {
 		if (file && file.type.startsWith("image/")) {
@@ -32,9 +36,10 @@ const Message: React.FC<MessageProps> = ({ text, sender, file }) => {
 	const containerClasses =
 		sender === "user"
 			? "bg-primary text-white rounded-tr-none"
+			: isErrorMessage
+			? "bg-red-50 text-red-900 border border-red-500 rounded-tl-none"
 			: "bg-primaryBg text-gray-800 rounded-tl-none";
 
-	// Función para disparar la descarga de manera programática
 	const handleDownload = () => {
 		if (!file) return;
 		const url = URL.createObjectURL(file);

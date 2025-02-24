@@ -36,6 +36,9 @@ const Chat: React.FC<ChatProps> = ({
 	const [hasConversationStarted, setHasConversationStarted] = useState(false);
 	const [attachedFile, setAttachedFile] = useState<File | null>(null);
 
+	const [inputValue, setInputValue] = useState("");
+	const [lastUserMessage, setLastUserMessage] = useState("");
+
 	const messagesContainerRef = useRef<HTMLDivElement>(null);
 	const topSentinelRef = useRef<HTMLDivElement>(null);
 	const messagesEndRef = useRef<HTMLDivElement>(null);
@@ -59,11 +62,21 @@ const Chat: React.FC<ChatProps> = ({
 	useEffect(() => {
 		if (botMessage) {
 			const relevantContent = cleanBotMessage(botMessage);
-			if (relevantContent) {
+
+			if (!relevantContent.text || relevantContent.text.trim() === "") {
+				const errorMessage: MessageType = {
+					id: Date.now(),
+					text: "Ups, ha ocurrido un error generando la respuesta. Por favor, intente nuevamente.",
+					sender: "bot",
+				};
+				setMessages((prevMessages) => [...prevMessages, errorMessage]);
+
+				setInputValue(lastUserMessage);
+			} else {
 				setMessages((prevMessages) => [...prevMessages, relevantContent]);
 			}
 		}
-	}, [botMessage]);
+	}, [botMessage, lastUserMessage]);
 
 	useEffect(() => {
 		const container = messagesContainerRef.current;
@@ -82,6 +95,9 @@ const Chat: React.FC<ChatProps> = ({
 		if (!hasConversationStarted) {
 			setHasConversationStarted(true);
 		}
+
+		setLastUserMessage(text);
+
 		const newMessage: MessageType = {
 			id: Date.now(),
 			text,
@@ -89,6 +105,7 @@ const Chat: React.FC<ChatProps> = ({
 			file,
 		};
 		setMessages((prev) => [...prev, newMessage]);
+
 		sendMessage(text, file);
 	};
 
@@ -197,6 +214,8 @@ const Chat: React.FC<ChatProps> = ({
 					hasConversationStarted={hasConversationStarted}
 					attachedFile={attachedFile}
 					onRemoveFile={() => setAttachedFile(null)}
+					message={inputValue}
+					setMessage={setInputValue}
 				/>
 			</motion.div>
 
