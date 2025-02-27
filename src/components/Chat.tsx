@@ -18,7 +18,7 @@ interface ChatProps {
 	initialMessages?: MessageType[];
 	botMessage?: MessageType | null;
 	isBotTyping: boolean;
-	sendMessage: (text: string, file?: File) => void;
+	sendMessage: (text: string, botVersion: boolean, file?: File) => void;
 	onLoadMoreMessages?: () => void;
 	hasMoreMessages?: boolean;
 }
@@ -38,7 +38,7 @@ const Chat: React.FC<ChatProps> = ({
 
 	const [inputValue, setInputValue] = useState("");
 	const [lastUserMessage, setLastUserMessage] = useState("");
-
+	const [botVersion, setBotVersion] = useState(false);
 	const messagesContainerRef = useRef<HTMLDivElement>(null);
 	const topSentinelRef = useRef<HTMLDivElement>(null);
 	const messagesEndRef = useRef<HTMLDivElement>(null);
@@ -105,8 +105,7 @@ const Chat: React.FC<ChatProps> = ({
 			file,
 		};
 		setMessages((prev) => [...prev, newMessage]);
-
-		sendMessage(text, file);
+		sendMessage(text, botVersion, file);
 	};
 
 	const handleFileUpload = (file: File) => {
@@ -140,6 +139,10 @@ const Chat: React.FC<ChatProps> = ({
 			}
 		};
 	}, [hasMoreMessages, onLoadMoreMessages]);
+
+	const toggleBotVersion = () => {
+		setBotVersion((prev) => !prev);
+	};
 
 	return (
 		<div className="flex flex-col h-screen">
@@ -216,6 +219,8 @@ const Chat: React.FC<ChatProps> = ({
 					onRemoveFile={() => setAttachedFile(null)}
 					message={inputValue}
 					setMessage={setInputValue}
+					botVersion={botVersion}
+					onToggleBotVersion={toggleBotVersion}
 				/>
 			</motion.div>
 

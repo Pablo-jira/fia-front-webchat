@@ -15,6 +15,8 @@ interface InputBoxProps {
 	onRemoveFile?: () => void;
 	message: string;
 	setMessage: React.Dispatch<React.SetStateAction<string>>;
+	botVersion: boolean;
+	onToggleBotVersion: () => void;
 }
 
 const InputBox: React.FC<InputBoxProps> = ({
@@ -26,6 +28,8 @@ const InputBox: React.FC<InputBoxProps> = ({
 	onRemoveFile,
 	message,
 	setMessage,
+	botVersion,
+	onToggleBotVersion,
 }) => {
 	const [previewUrl, setPreviewUrl] = useState<string | null>(null);
 
@@ -110,28 +114,42 @@ const InputBox: React.FC<InputBoxProps> = ({
 				/>
 
 				<div className="flex items-center justify-between mt-4">
-					<button
-						onClick={openModal}
-						className={`flex items-center justify-center w-12 h-12 rounded-full transition-all duration-300 ${
-							hasConversationStarted
-								? "border-2 border-gray-700 hover:scale-110"
-								: "border-2 border-primary hover:scale-110"
-						}`}>
-						<AiOutlineUpload
-							className={`text-lg ${
-								hasConversationStarted ? "text-gray-800" : "text-primary"
-							}`}
-						/>
-					</button>
+					<div className="flex items-center space-x-2">
+						<button
+							onClick={openModal}
+							className={`flex items-center justify-center w-12 h-12 rounded-full transition-all duration-300 ${
+								hasConversationStarted
+									? "border-2 border-gray-700 hover:scale-110"
+									: "border-2 border-primary hover:scale-110"
+							}`}>
+							<AiOutlineUpload
+								className={`text-lg ${
+									hasConversationStarted ? "text-gray-800" : "text-primary"
+								}`}
+							/>
+						</button>
+						<button
+							type="button"
+							onClick={onToggleBotVersion}
+							className={`flex items-center justify-center w-32 h-12 rounded-full transition-all duration-300
+    ${
+			botVersion
+				? "bg-primary text-white hover:bg-primaryHover hover:scale-105"
+				: "border-2 border-primary text-primary hover:scale-110"
+		}
+  `}
+							title="Activar/Desactivar versión del bot">
+							Memoria
+						</button>
+					</div>
 					<button
 						type="button"
 						onClick={handleSubmit}
-						className="flex items-center justify-center w-12 h-12 bg-primary text-white rounded-full hover:bg-blue-800 hover:scale-105 transition-all duration-300">
+						className="flex items-center justify-center w-12 h-12 bg-primary text-white rounded-full hover:bg-primaryHover hover:scale-105 transition-all duration-300">
 						<AiOutlineSend className="text-xl" />
 					</button>
 				</div>
 			</div>
-
 			{!hasConversationStarted && (
 				<div className="mt-6 grid grid-cols-2 gap-4">
 					<button
