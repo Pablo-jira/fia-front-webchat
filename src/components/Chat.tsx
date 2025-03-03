@@ -9,7 +9,7 @@ export interface MessageType {
 	id: number;
 	text: string;
 	sender: "user" | "bot";
-	file?: File;
+	file?: File | string | null;
 	createdAt?: string;
 	messageId?: string;
 }
@@ -21,6 +21,7 @@ interface ChatProps {
 	sendMessage: (text: string, botVersion: boolean, file?: File) => void;
 	onLoadMoreMessages?: () => void;
 	hasMoreMessages?: boolean;
+	onDownloadFileKey?: (fileKey: string) => Promise<string>;
 }
 
 const Chat: React.FC<ChatProps> = ({
@@ -30,6 +31,7 @@ const Chat: React.FC<ChatProps> = ({
 	sendMessage,
 	onLoadMoreMessages = () => {},
 	hasMoreMessages = false,
+	onDownloadFileKey,
 }) => {
 	const [messages, setMessages] = useState<MessageType[]>([]);
 	const [isModalOpen, setIsModalOpen] = useState(false);
@@ -169,6 +171,7 @@ const Chat: React.FC<ChatProps> = ({
 									text={msg.text}
 									sender={msg.sender}
 									file={msg.file}
+									onDownloadFileKey={onDownloadFileKey}
 								/>
 							</motion.div>
 						))}

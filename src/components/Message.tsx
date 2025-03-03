@@ -4,19 +4,26 @@ import { AiOutlineFile } from "react-icons/ai";
 interface MessageProps {
 	text: string;
 	sender: "user" | "bot";
-	file?: File;
+	file?: File | string | null;
+	onDownloadFileKey?: (fileKey: string) => Promise<string>;
 }
 
-const Message: React.FC<MessageProps> = ({ text, sender, file }) => {
+const Message: React.FC<MessageProps> = ({
+	text,
+	sender,
+	file,
+	onDownloadFileKey,
+}) => {
 	const lines = text.split("\n");
 	const [previewUrl, setPreviewUrl] = useState<string | null>(null);
+
 	const isErrorMessage =
 		sender === "bot" &&
 		text ===
 			"Ups, ha ocurrido un error generando la respuesta. Por favor, intente nuevamente.";
 
 	useEffect(() => {
-		if (file && file.type.startsWith("image/")) {
+		if (file instanceof File && file.type.startsWith("image/")) {
 			const url = URL.createObjectURL(file);
 			setPreviewUrl(url);
 			return () => {
@@ -40,16 +47,41 @@ const Message: React.FC<MessageProps> = ({ text, sender, file }) => {
 			? "bg-red-50 text-red-900 border border-red-500 rounded-tl-none"
 			: "bg-primaryBg text-gray-800 rounded-tl-none";
 
-	const handleDownload = () => {
+	const handleDownload = async () => {
 		if (!file) return;
-		const url = URL.createObjectURL(file);
-		const link = document.createElement("a");
-		link.href = url;
-		link.download = file.name;
-		document.body.appendChild(link);
-		link.click();
-		document.body.removeChild(link);
-		URL.revokeObjectURL(url);
+
+		if (typeof file === "string") {
+			if (!onDownloadFileKey) {
+				console.warn(
+					"onDownloadFileKey no existe, no se puede descargar el archivo"
+				);
+				return;
+			}
+			try {
+				const presignedUrl = await onDownloadFileKey(file);
+				window.open(presignedUrl, "_blank");
+			} catch (err) {
+				console.error("Error obteniendo el presigned URL", err);
+			}
+		} else if (file instanceof File) {
+			const url = URL.createObjectURL(file);
+			const link = document.createElement("a");
+			link.href = url;
+			link.download = file.name;
+			document.body.appendChild(link);
+			link.click();
+			document.body.removeChild(link);
+			URL.revokeObjectURL(url);
+		}
+	};
+
+	const getFileName = (): string => {
+		if (typeof file === "string") {
+			return file.split("/").pop() || "Archivo";
+		} else if (file instanceof File) {
+			return file.name;
+		}
+		return "";
 	};
 
 	return (
@@ -79,11 +111,13 @@ const Message: React.FC<MessageProps> = ({ text, sender, file }) => {
 						</div>
 
 						<div className="leading-snug">
-							<p className="font-semibold">{file.name}</p>
-							<p className="text-sm">
-								{formatFileSize(file.size)} -{" "}
-								{file.type.split("/")[1] || "archivo"}
-							</p>
+							<p className="font-semibold">{getFileName()}</p>
+							{file instanceof File && (
+								<p className="text-sm">
+									{formatFileSize(file.size)} -{" "}
+									{file.type.split("/")[1] || "archivo"}
+								</p>
+							)}
 						</div>
 					</div>
 				)}
