@@ -76,7 +76,7 @@ const Chat: React.FC<ChatProps> = ({
 				setMessages((prevMessages) => [...prevMessages, relevantContent]);
 			}
 		}
-	}, [botMessage, lastUserMessage]);
+	}, [botMessage]);
 
 	useEffect(() => {
 		const container = messagesContainerRef.current;
